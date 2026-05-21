@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ソビエト二次元 | Soviet × Anime</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:         #EEF4FA;
+  --bg-deep:    #DEE9F3;
+  --surface:    #F5F9FD;
+  --surface-alt:#EAF2F9;
+  --text:       #2B3A4A;
+  --text-soft:  #6B7D8E;
+  --text-muted: #95A5B0;
+  --accent:     #6CB4EE;
+  --accent-warm:#88C4F0;
+  --accent-deep:#4A90D9;
+  --accent-dim: #B0D0EC;
+  --border:     #C8D8E6;
+  --border-lit: #DCE6F0;
+  --pink:       #E8AEC8;
+  --pink-dim:   #F0C8DA;
+  --white:      #FFFFFF;
+  --shadow:     rgba(75,100,130,0.06);
+}
+
+body{
+  font-family:'Segoe UI','PingFang SC','Microsoft YaHei','Hiragino Sans GB',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  line-height:1.6;
+  padding-top:62px;
+  padding-bottom:72px;
+}
+
+/* ===== NOISE / FABRIC TEXTURE OVERLAY ===== */
+body::after{
+  content:'';
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  pointer-events:none;z-index:9998;
+  opacity:0.04;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--accent-dim);border-radius:3px}
+
+/* ===== PARTICLE CANVAS ===== */
+#particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9997}
+
+/* ===== TAB NAV ===== */
+.tab-nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(255,255,255,0.88);
+  backdrop-filter:blur(16px) saturate(140%);
+  -webkit-backdrop-filter:blur(16px) saturate(140%);
+  border-bottom:1px solid var(--border-lit);
+  display:flex;align-items:center;
+  height:62px;padding:0 10px;gap:4px;
+  box-shadow:0 1px 20px var(--shadow);
+}
+
+.nav-brand{
+  font-size:1.05rem;font-weight:700;letter-spacing:1px;
+  color:var(--accent-deep);white-space:nowrap;
+  padding:0 14px 0 18px;
+  display:flex;align-items:center;gap:8px;
+  margin-right:8px;border-right:1px solid var(--border-lit);
+}
+
+.nav-brand svg{width:22px;height:22px;animation:spinStar 4s linear infinite}
+@keyframes spinStar{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+.tab-btn{
+  background:none;border:none;
+  color:var(--text-soft);opacity:0.7;
+  padding:8px 16px;cursor:pointer;
+  font-size:0.88rem;font-weight:600;letter-spacing:0.5px;
+  transition:all 0.3s;position:relative;
+  white-space:nowrap;font-family:inherit;
+  border-radius:8px;
+}
+
+.tab-btn:hover{opacity:1;color:var(--accent-deep);background:var(--surface-alt)}
+
+.tab-btn.active{
+  opacity:1;color:var(--accent-deep);background:var(--surface);
+}
+
+.tab-btn.active::after{
+  content:'';
+  position:absolute;bottom:-16px;left:50%;
+  transform:translateX(-50%);
+  width:0;height:0;
+  border-left:7px solid transparent;
+  border-right:7px solid transparent;
+  border-bottom:7px solid var(--accent);
+}
+
+/* ===== TAB CONTENT ===== */
+.tab-content{display:none;animation:fadeSlideIn 0.4s ease-out}
+.tab-content.active{display:block}
+
+@keyframes fadeSlideIn{
+  from{opacity:0;transform:translateY(16px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.page-container{max-width:1100px;margin:0 auto;padding:2rem}
+
+/* ===== HOME TAB ===== */
+.home-hero{text-align:center;padding:4rem 1rem 3rem;position:relative}
+
+.home-hero::before,.home-hero::after{
+  content:'';position:absolute;
+  border:3px solid var(--border);
+}
+.home-hero::before{
+  width:280px;height:280px;top:20px;right:5%;
+  transform:rotate(45deg);border-radius:16px;
+  animation:floatGeo 6s ease-in-out infinite;
+}
+.home-hero::after{
+  width:180px;height:180px;bottom:20px;left:5%;
+  border-radius:50%;border-color:var(--accent-dim);
+  animation:floatGeo 8s ease-in-out infinite reverse;
+}
+
+@keyframes floatGeo{
+  0%,100%{transform:rotate(45deg) translate(0,0)}
+  50%{transform:rotate(45deg) translate(10px,-20px)}
+}
+
+.home-badge{
+  display:inline-block;background:var(--accent);
+  color:var(--white);padding:6px 22px;
+  font-size:0.8rem;font-weight:700;letter-spacing:3px;
+  border-radius:20px;margin-bottom:1.5rem;
+  position:relative;
+  box-shadow:0 2px 12px rgba(74,144,217,0.2);
+}
+.home-badge::before,.home-badge::after{
+  content:'✦';position:absolute;top:50%;transform:translateY(-50%);
+  color:var(--accent-dim);font-size:0.6rem;
+}
+.home-badge::before{left:-16px}.home-badge::after{right:-16px}
+
+.home-hero h1{font-size:clamp(2.2rem,5vw,4rem);font-weight:800;letter-spacing:2px;line-height:1.15;margin-bottom:0.5rem}
+.home-hero h1 .accent{color:var(--accent-deep)}
+.home-hero h1 .soft{color:var(--text-soft);font-weight:300}
+.home-subtitle{font-size:1rem;color:var(--text-soft);letter-spacing:6px;margin-bottom:2rem}
+
+.home-features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:2rem}
+
+.home-card{
+  background:var(--surface);border:1px solid var(--border-lit);
+  padding:1.8rem 1.5rem;text-align:center;
+  transition:all 0.35s;cursor:pointer;
+  position:relative;overflow:hidden;
+  border-radius:16px;
+  box-shadow:0 1px 4px var(--shadow);
+}
+
+.home-card:hover{
+  border-color:var(--accent-dim);
+  transform:translateY(-4px);
+  box-shadow:0 8px 30px rgba(74,144,217,0.12);
+}
+.home-card::before{
+  content:'';position:absolute;top:0;left:0;width:100%;height:3px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+  transform:scaleX(0);transform-origin:center;transition:transform 0.4s;
+}
+.home-card:hover::before{transform:scaleX(1)}
+.home-card .icon{font-size:2.5rem;display:block;margin-bottom:0.6rem}
+.home-card h3{color:var(--text);font-size:1rem;letter-spacing:1px;margin-bottom:0.4rem}
+.home-card p{color:var(--text-soft);font-size:0.85rem}
+
+/* ===== MUSIC TAB ===== */
+.music-layout{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+
+.player-panel{
+  background:var(--surface);border:1px solid var(--border-lit);
+  padding:2rem;border-radius:20px;
+  box-shadow:0 1px 6px var(--shadow);
+}
+
+.player-artwork{
+  width:100%;aspect-ratio:1;
+  background:var(--bg);border:1px solid var(--border-lit);
+  margin-bottom:1.5rem;border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+
+.player-artwork-inner{text-align:center;z-index:1}
+
+.player-artwork .vinyl{
+  position:absolute;
+  width:70%;height:70%;
+  border-radius:50%;
+  border:3px solid var(--border);
+  animation:spinVinyl 4s linear infinite paused;
+  opacity:0.6;
+}
+.player-artwork .vinyl.spinning{animation-play-state:running}
+@keyframes spinVinyl{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+.player-artwork .vinyl::after{
+  content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:30px;height:30px;border-radius:50%;
+  background:var(--accent);
+}
+
+.player-artwork .track-title{
+  font-size:1.3rem;font-weight:800;color:var(--text);
+  letter-spacing:1px;z-index:2;position:relative;
+}
+.player-artwork .track-artist{
+  font-size:0.85rem;color:var(--text-soft);letter-spacing:1px;
+  z-index:2;position:relative;margin-top:4px;
+}
+
+.player-controls{text-align:center}
+
+.player-progress{
+  width:100%;height:5px;
+  background:var(--bg-deep);border-radius:3px;
+  margin-bottom:1rem;cursor:pointer;
+  position:relative;
+}
+.player-progress-fill{
+  height:100%;background:var(--accent);
+  border-radius:3px;transition:width 0.1s linear;
+}
+
+.player-buttons{
+  display:flex;align-items:center;justify-content:center;gap:1.2rem;
+}
+
+.player-btn{
+  background:none;border:none;color:var(--text-soft);
+  cursor:pointer;font-size:1.2rem;padding:8px;
+  transition:all 0.2s;font-family:inherit;
+}
+.player-btn:hover{color:var(--accent-deep);transform:scale(1.1)}
+.player-btn.play-btn{
+  width:52px;height:52px;border-radius:50%;
+  background:var(--accent);color:var(--white);font-size:1.3rem;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 16px rgba(74,144,217,0.25);
+}
+.player-btn.play-btn:hover{background:var(--accent-deep);transform:scale(1.06)}
+
+.player-volume{
+  display:flex;align-items:center;gap:8px;justify-content:center;margin-top:1rem;
+}
+.player-volume input[type="range"]{
+  width:100px;accent-color:var(--accent);
+}
+
+/* Visualizer */
+.visualizer-panel{
+  background:var(--surface);border:1px solid var(--border-lit);
+  padding:1.5rem;border-radius:20px;
+  display:flex;flex-direction:column;
+  box-shadow:0 1px 6px var(--shadow);
+}
+
+.visualizer-panel h3{
+  text-align:center;color:var(--text-soft);letter-spacing:1px;
+  font-size:0.95rem;margin-bottom:1rem;
+}
+
+.visualizer-canvas-wrap{
+  flex:1;min-height:200px;
+  background:var(--bg);border:1px solid var(--border-lit);
+  position:relative;border-radius:12px;overflow:hidden;
+}
+
+.visualizer-canvas-wrap canvas{width:100%;height:100%;display:block}
+
+.playlist{
+  margin-top:1rem;list-style:none;
+  max-height:200px;overflow-y:auto;
+}
+.playlist li{
+  padding:10px 14px;cursor:pointer;border-left:3px solid transparent;
+  transition:all 0.2s;font-size:0.9rem;
+  display:flex;justify-content:space-between;
+  border-radius:0 8px 8px 0;
+  margin-bottom:2px;
+}
+.playlist li:hover{background:var(--surface-alt);border-left-color:var(--accent-dim)}
+.playlist li.active{background:rgba(108,180,238,0.1);border-left-color:var(--accent);color:var(--accent-deep);font-weight:600}
+
+/* ===== MANGA TAB ===== */
+.manga-reader{max-width:900px;margin:0 auto;padding:1rem}
+
+.manga-header{
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem;
+  padding-bottom:1rem;border-bottom:1px solid var(--border-lit);
+}
+
+.manga-info h3{color:var(--text);letter-spacing:1px;font-size:1.1rem}
+.manga-info p{color:var(--text-soft);font-size:0.8rem;margin-top:2px}
+
+.manga-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.manga-controls select{
+  background:var(--surface);color:var(--text);
+  border:1px solid var(--border);padding:7px 12px;
+  font-size:0.85rem;font-family:inherit;cursor:pointer;
+  border-radius:8px;
+}
+.manga-controls select:focus{outline:none;border-color:var(--accent)}
+
+.manga-controls button{
+  background:var(--accent);color:var(--white);border:none;
+  padding:7px 16px;cursor:pointer;font-size:0.85rem;font-weight:600;
+  letter-spacing:1px;font-family:inherit;
+  transition:all 0.2s;border-radius:8px;
+}
+.manga-controls button:hover{background:var(--accent-deep);box-shadow:0 2px 12px rgba(74,144,217,0.25)}
+
+.manga-page-viewer{
+  background:var(--surface);border:1px solid var(--border-lit);
+  min-height:400px;display:flex;align-items:center;justify-content:center;
+  position:relative;border-radius:12px;
+  box-shadow:0 1px 8px var(--shadow);
+}
+
+.manga-page-viewer img{max-width:100%;max-height:75vh;display:block;border-radius:8px}
+
+.manga-loading{text-align:center;padding:4rem 2rem;color:var(--text-soft);letter-spacing:1px}
+
+.manga-loading .spinner{
+  width:40px;height:40px;border:3px solid var(--border);
+  border-top-color:var(--accent);
+  border-radius:50%;animation:spin 1s linear infinite;
+  margin:0 auto 1rem;
+}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.manga-nav{
+  display:flex;align-items:center;justify-content:center;gap:1.5rem;
+  margin-top:1rem;
+}
+
+.manga-nav button{
+  background:var(--surface);color:var(--text);
+  border:1px solid var(--border);padding:10px 22px;
+  cursor:pointer;font-size:1.1rem;font-family:inherit;
+  transition:all 0.2s;border-radius:10px;
+}
+.manga-nav button:hover{background:var(--accent);color:var(--white);border-color:var(--accent);box-shadow:0 2px 12px rgba(74,144,217,0.2)}
+.manga-nav button:disabled{opacity:0.3;cursor:default}
+.manga-nav button:disabled:hover{background:var(--surface);color:var(--text);border-color:var(--border);box-shadow:none}
+.manga-nav .page-indicator{font-weight:600;letter-spacing:1px;font-size:0.95rem;color:var(--accent-deep)}
+
+/* ===== NOVEL TAB ===== */
+.novel-reader{max-width:700px;margin:0 auto;padding:1rem}
+
+.novel-settings{
+  display:flex;align-items:center;justify-content:flex-end;
+  gap:1rem;margin-bottom:1.5rem;
+  padding-bottom:0.8rem;border-bottom:1px solid var(--border-lit);
+}
+
+.novel-settings button{
+  background:var(--surface);border:1px solid var(--border);color:var(--text);
+  padding:6px 14px;cursor:pointer;font-family:inherit;
+  font-size:0.85rem;letter-spacing:1px;transition:all 0.2s;
+  border-radius:8px;
+}
+.novel-settings button:hover{border-color:var(--accent);color:var(--accent-deep);background:var(--surface-alt)}
+.novel-settings .font-size-label{color:var(--text-soft);font-size:0.8rem;letter-spacing:1px}
+
+.novel-content{
+  background:var(--surface);border:1px solid var(--border-lit);
+  padding:2.5rem;min-height:500px;
+  line-height:2.1;border-radius:16px;
+  box-shadow:0 1px 8px var(--shadow);
+}
+
+.novel-content h2{
+  color:var(--accent-deep);text-align:center;
+  letter-spacing:2px;margin-bottom:2rem;
+  font-size:1.4rem;font-weight:700;
+}
+
+.novel-content p{
+  text-indent:2em;margin-bottom:1.2rem;
+  font-size:var(--novel-size, 1rem);
+  letter-spacing:0.5px;
+  color:var(--text);
+}
+
+.novel-nav{
+  display:flex;justify-content:space-between;align-items:center;
+  margin-top:1.5rem;
+}
+.novel-nav button{
+  background:var(--surface);color:var(--text);
+  border:1px solid var(--border);padding:10px 24px;
+  cursor:pointer;font-family:inherit;letter-spacing:1px;
+  transition:all 0.2s;font-size:0.9rem;
+  border-radius:10px;
+}
+.novel-nav button:hover{background:var(--accent);color:var(--white);border-color:var(--accent);box-shadow:0 2px 12px rgba(74,144,217,0.2)}
+.novel-nav button:disabled{opacity:0.3;cursor:default}
+.novel-nav button:disabled:hover{background:var(--surface);color:var(--text);border-color:var(--border);box-shadow:none}
+.novel-nav .page-num{font-weight:600;color:var(--accent-deep);letter-spacing:2px;font-size:0.9rem}
+
+/* ===== GALLERY TAB ===== */
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;max-width:1200px;margin:0 auto}
+
+.gallery-item{
+  aspect-ratio:3/4;background:var(--surface);
+  border:1px solid var(--border-lit);overflow:hidden;
+  position:relative;cursor:pointer;transition:all 0.3s;
+  border-radius:12px;
+  box-shadow:0 1px 4px var(--shadow);
+}
+.gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s}
+.gallery-item:hover img{transform:scale(1.05)}
+.gallery-item:hover{border-color:var(--accent-dim);box-shadow:0 8px 30px rgba(74,144,217,0.15);transform:translateY(-3px)}
+
+.gallery-overlay{
+  position:absolute;bottom:0;left:0;right:0;
+  background:linear-gradient(transparent,rgba(255,255,255,0.95));
+  padding:1.5rem 1rem 1rem;
+  transform:translateY(100%);transition:transform 0.3s;
+}
+.gallery-item:hover .gallery-overlay{transform:translateY(0)}
+.gallery-overlay span{color:var(--accent-deep);font-weight:700;letter-spacing:1px;font-size:0.85rem}
+
+.gallery-skeleton{
+  aspect-ratio:3/4;background:var(--surface);
+  border:1px solid var(--border-lit);
+  animation:pulse 1.5s ease-in-out infinite;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:12px;
+}
+@keyframes pulse{0%,100%{opacity:0.4}50%{opacity:0.7}}
+.gallery-skeleton::after{content:'加载中...';color:var(--text-soft);letter-spacing:1px}
+
+/* ===== MINI PLAYER (bottom bar) ===== */
+.mini-player{
+  position:fixed;bottom:0;left:0;right:0;z-index:1000;
+  background:rgba(255,255,255,0.9);
+  backdrop-filter:blur(16px) saturate(140%);
+  -webkit-backdrop-filter:blur(16px) saturate(140%);
+  border-top:1px solid var(--border-lit);
+  height:56px;display:flex;align-items:center;padding:0 1rem;
+  gap:12px;box-shadow:0 -1px 20px var(--shadow);
+}
+
+.mini-player .track-info{flex:1;min-width:0}
+.mini-player .track-name{
+  font-size:0.85rem;font-weight:700;color:var(--text);
+  letter-spacing:0.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.mini-player .track-artist{font-size:0.7rem;color:var(--text-soft)}
+
+.mini-btn{
+  background:none;border:none;color:var(--text-soft);
+  cursor:pointer;font-size:1.1rem;padding:6px;
+  transition:all 0.2s;font-family:inherit;
+}
+.mini-btn:hover{color:var(--accent-deep)}
+
+.mini-volume{display:flex;align-items:center;gap:4px}
+.mini-volume input{width:60px;accent-color:var(--accent)}
+
+.mini-progress{
+  width:100%;height:2px;background:var(--bg-deep);
+  position:absolute;top:0;left:0;
+}
+.mini-progress-fill{
+  height:100%;background:var(--accent);
+  transition:width 0.1s linear;
+}
+
+/* ===== MODAL ===== */
+.modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(230,240,250,0.95);z-index:10001;align-items:center;justify-content:center;cursor:pointer}
+.modal.active{display:flex}
+.modal img{max-width:92vw;max-height:92vh;object-fit:contain;border-radius:16px;box-shadow:0 8px 40px rgba(74,144,217,0.15)}
+.modal-close{position:absolute;top:20px;right:30px;color:var(--text-soft);font-size:2rem;cursor:pointer;z-index:10002}
+
+/* ===== MOUSE GLOW ===== */
+.mouse-glow{
+  position:fixed;pointer-events:none;z-index:9996;
+  width:200px;height:200px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(108,180,238,0.12),transparent 70%);
+  transform:translate(-50%,-50%);
+  transition:opacity 0.3s;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .tab-btn{padding:6px 10px;font-size:0.78rem;letter-spacing:0}
+  .nav-brand{font-size:0.85rem;padding:0 8px;border-right:none}
+  .nav-brand span{display:none}
+  .music-layout{grid-template-columns:1fr}
+  .home-hero{padding:2rem 1rem}
+  .novel-content{padding:1.5rem}
+  .page-container{padding:1rem}
+  .mini-player{padding:0 8px;gap:6px}
+  .mini-volume{display:none}
+  .mouse-glow{display:none}
+}
+
+@media(max-width:480px){
+  .tab-btn{font-size:0.7rem;padding:4px 6px}
+  .player-buttons{gap:0.6rem}
+  .manga-header{flex-direction:column;align-items:stretch}
+}
+</style>
+</head>
+<body>
+
+<div class="mouse-glow" id="mouseGlow"></div>
+<canvas id="particles"></canvas>
+
+<!-- ==================== TAB NAVIGATION ==================== -->
+<nav class="tab-nav">
+  <div class="nav-brand">
+    <svg viewBox="0 0 100 100" fill="none" style="width:22px;height:22px">
+      <polygon points="50,5 61,39 97,39 68,60 79,95 50,74 21,95 32,60 3,39 39,39" fill="#6CB4EE" stroke="#4A90D9" stroke-width="2.5"/>
+    </svg>
+    <span>ソ連×二次元</span>
+  </div>
+  <button class="tab-btn active" data-tab="home" onclick="switchTab('home')">🏠 首页</button>
+  <button class="tab-btn" data-tab="music" onclick="switchTab('music')">🎵 音乐</button>
+  <button class="tab-btn" data-tab="manga" onclick="switchTab('manga')">📖 漫画</button>
+  <button class="tab-btn" data-tab="novel" onclick="switchTab('novel')">📝 小说</button>
+  <button class="tab-btn" data-tab="gallery" onclick="switchTab('gallery')">🖼️ 图廊</button>
+</nav>
+
+<!-- ==================== HOME TAB ==================== -->
+<div class="tab-content active" id="tab-home">
+  <div class="home-hero">
+    <div class="home-badge">✦ FUSION PROJECT ✦</div>
+    <h1><span class="accent">ソビエト</span> <span class="soft">二次元</span></h1>
+    <p class="home-subtitle">SOVIET × ANIME</p>
+    <p style="max-width:500px;margin:0 auto;color:var(--text-soft);font-size:0.9rem;">
+      青き空の下、アニメの魂が目覚める。<br>霧のように柔らかな時の中で——
+    </p>
+    <div class="home-features">
+      <div class="home-card" onclick="switchTab('music')">
+        <span class="icon">🎵</span><h3>旋律の霧</h3><p>Web Audio 合成の日系旋律</p>
+      </div>
+      <div class="home-card" onclick="switchTab('manga')">
+        <span class="icon">📖</span><h3>雲の漫画</h3><p>MangaDex API で漫画閲覧</p>
+      </div>
+      <div class="home-card" onclick="switchTab('novel')">
+        <span class="icon">📝</span><h3>淡い小説</h3><p>空色背景の短編小説</p>
+      </div>
+      <div class="home-card" onclick="switchTab('gallery')">
+        <span class="icon">🖼️</span><h3>白霧画廊</h3><p>waifu.pics 二次元図鑑</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MUSIC TAB ==================== -->
+<div class="tab-content" id="tab-music">
+  <div class="page-container">
+    <div class="music-layout">
+      <div class="player-panel">
+        <div class="player-artwork">
+          <div class="vinyl" id="vinylDisc"></div>
+          <div class="player-artwork-inner">
+            <div class="track-title" id="trackTitle">赤い星の旋律</div>
+            <div class="track-artist" id="trackArtist">Soviet Anime Ensemble</div>
+          </div>
+        </div>
+        <div class="player-controls">
+          <div class="player-progress" id="playerProgress" onclick="seekTrack(event)">
+            <div class="player-progress-fill" id="playerProgressFill" style="width:0%"></div>
+          </div>
+          <div class="player-buttons">
+            <button class="player-btn" onclick="prevTrack()" title="上一首">⏮</button>
+            <button class="player-btn play-btn" id="playBtn" onclick="togglePlay()">▶</button>
+            <button class="player-btn" onclick="nextTrack()" title="下一首">⏭</button>
+            <button class="player-btn" onclick="toggleShuffle()" id="shuffleBtn" title="随机播放">🔀</button>
+          </div>
+          <div class="player-volume">
+            <span style="font-size:0.85rem;">🔊</span>
+            <input type="range" min="0" max="100" value="70" oninput="setVolume(this.value)" id="volSlider">
+          </div>
+        </div>
+      </div>
+      <div class="visualizer-panel">
+        <h3>🎛 周波数スペクトル</h3>
+        <div class="visualizer-canvas-wrap">
+          <canvas id="vizCanvas"></canvas>
+        </div>
+        <ul class="playlist" id="playlist"></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MANGA TAB ==================== -->
+<div class="tab-content" id="tab-manga">
+  <div class="page-container">
+    <div class="manga-reader" id="mangaReader">
+      <div class="manga-loading" id="mangaLoading">
+        <div class="spinner"></div>
+        <p>MangaDex から漫画を取得中...</p>
+      </div>
+      <div id="mangaViewer" style="display:none;">
+        <div class="manga-header">
+          <div class="manga-info">
+            <h3 id="mangaTitle">---</h3>
+            <p id="mangaChapter">---</p>
+          </div>
+          <div class="manga-controls">
+            <select id="chapterSelect" onchange="loadChapter(this.value)"></select>
+            <button onclick="loadRandomManga()">🔄 随机漫画</button>
+          </div>
+        </div>
+        <div class="manga-page-viewer" id="mangaPageViewer">
+          <img id="mangaPage" src="" alt="Manga Page" style="display:none;">
+          <p id="mangaPageLoader" style="color:var(--text-soft);letter-spacing:1px;">Loading...</p>
+        </div>
+        <div class="manga-nav">
+          <button id="prevPageBtn" onclick="prevPage()">◀ 上一页</button>
+          <span class="page-indicator" id="pageIndicator">0 / 0</span>
+          <button id="nextPageBtn" onclick="nextPage()">下一页 ▶</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== NOVEL TAB ==================== -->
+<div class="tab-content" id="tab-novel">
+  <div class="page-container">
+    <div class="novel-reader">
+      <div class="novel-settings">
+        <span class="font-size-label">字号:</span>
+        <button onclick="changeFontSize(-1)">A-</button>
+        <button onclick="changeFontSize(1)">A+</button>
+        <span class="font-size-label" id="fontSizeLabel">16px</span>
+      </div>
+      <div class="novel-content" id="novelContent"></div>
+      <div class="novel-nav">
+        <button id="novelPrevBtn" onclick="novelPrevPage()">◀ 上一页</button>
+        <span class="page-num" id="novelPageNum">1 / 1</span>
+        <button id="novelNextBtn" onclick="novelNextPage()">下一页 ▶</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== GALLERY TAB ==================== -->
+<div class="tab-content" id="tab-gallery">
+  <div class="page-container">
+    <div style="text-align:center;margin-bottom:2rem;">
+      <h2 style="color:var(--text);letter-spacing:3px;font-size:1.6rem;font-weight:700;">二次元図廊</h2>
+      <div style="width:80px;height:3px;background:var(--accent);margin:0.8rem auto 0;border-radius:2px;"></div>
+      <p style="color:var(--text-soft);margin-top:0.5rem;font-size:0.8rem;">画像提供: waifu.pics API</p>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</div>
+
+<!-- ==================== MINI PLAYER BAR ==================== -->
+<div class="mini-player" id="miniPlayer">
+  <div class="mini-progress"><div class="mini-progress-fill" id="miniProgressFill" style="width:0%"></div></div>
+  <button class="mini-btn" onclick="togglePlay()" id="miniPlayBtn">▶</button>
+  <button class="mini-btn" onclick="nextTrack()">⏭</button>
+  <div class="track-info">
+    <div class="track-name" id="miniTrackName">未播放</div>
+    <div class="track-artist" id="miniArtist">点击播放开始</div>
+  </div>
+  <div class="mini-volume">
+    <button class="mini-btn" onclick="toggleMute()" id="muteBtn">🔊</button>
+    <input type="range" min="0" max="100" value="70" oninput="setVolume(this.value)" id="miniVolSlider">
+  </div>
+</div>
+
+<!-- ==================== IMAGE MODAL ==================== -->
+<div class="modal" id="imageModal" onclick="closeModal()">
+  <span class="modal-close">&times;</span>
+  <img id="modalImage" src="" alt="">
+</div>
+
+<script>
+// ===========================
+// MOUSE GLOW EFFECT
+// ===========================
+const glow = document.getElementById('mouseGlow');
+document.addEventListener('mousemove', (e) => {
+  glow.style.left = e.clientX + 'px';
+  glow.style.top = e.clientY + 'px';
+  glow.style.opacity = '1';
+});
+document.addEventListener('mouseleave', () => { glow.style.opacity = '0'; });
+
+// ===========================
+// GLOBAL STATE
+// ===========================
+let currentTab = 'home';
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.toggle('active', c.id === 'tab-' + tab));
+
+  if (tab === 'manga' && !mangaLoaded) initManga();
+  if (tab === 'gallery' && !galleryLoaded) initGallery();
+  if (tab === 'novel' && !novelLoaded) initNovel();
+}
+
+// ===========================
+// PARTICLE SYSTEM (mist + stars + petals in blue-white theme)
+// ===========================
+const pCanvas = document.getElementById('particles');
+const pCtx = pCanvas.getContext('2d');
+let particles = [];
+const PARTICLE_COUNT = 55;
+
+function resizePCanvas(){ pCanvas.width = window.innerWidth; pCanvas.height = window.innerHeight; }
+window.addEventListener('resize', resizePCanvas);
+resizePCanvas();
+
+class Particle {
+  constructor(){
+    this.reset();
+    this.y = Math.random() * pCanvas.height;
+  }
+  reset(){
+    this.x = Math.random() * pCanvas.width;
+    this.y = -20;
+    this.size = Math.random() * 5 + 2;
+    this.speedY = Math.random() * 0.8 + 0.3;
+    this.speedX = Math.random() * 0.4 - 0.2;
+    this.rotation = Math.random() * 360;
+    this.rotSpeed = Math.random() * 1.5 - 0.75;
+    this.opacity = Math.random() * 0.35 + 0.08;
+    this.type = Math.random();
+    if(this.type < 0.35) this.type = 'mist';
+    else if(this.type < 0.7) this.type = 'star';
+    else this.type = 'petal';
+
+    if(this.type === 'mist'){
+      this.color = `rgba(180,210,240,${this.opacity})`;
+      this.size = Math.random() * 40 + 20;
+    } else if(this.type === 'star'){
+      this.color = `rgba(140,190,230,${this.opacity + 0.1})`;
+    } else {
+      this.color = `rgba(210,160,190,${this.opacity})`;
+    }
+  }
+  update(){
+    this.y += this.speedY;
+    this.x += this.speedX + Math.sin(this.y * 0.02) * 0.3;
+    this.rotation += this.rotSpeed;
+    if(this.y > pCanvas.height + 40) this.reset();
+    if(this.x < -30) this.x = pCanvas.width + 30;
+    if(this.x > pCanvas.width + 30) this.x = -30;
+  }
+  draw(){
+    pCtx.save();
+    pCtx.translate(this.x, this.y);
+    pCtx.globalAlpha = this.opacity;
+
+    if(this.type === 'mist'){
+      pCtx.beginPath();
+      pCtx.arc(0, 0, this.size, 0, Math.PI * 2);
+      pCtx.fillStyle = this.color;
+      pCtx.fill();
+      pCtx.beginPath();
+      pCtx.arc(this.size*0.15, -this.size*0.1, this.size*0.7, 0, Math.PI * 2);
+      pCtx.fillStyle = this.color;
+      pCtx.fill();
+    } else if(this.type === 'star'){
+      pCtx.rotate(this.rotation * Math.PI / 180);
+      this.drawStar(pCtx, 0, 0, this.size, this.size / 2.5, 5);
+    } else {
+      pCtx.rotate(this.rotation * Math.PI / 180);
+      this.drawPetal(pCtx, this.size);
+    }
+    pCtx.restore();
+  }
+  drawStar(c, cx, cy, oR, iR, pts){
+    c.beginPath();
+    for(let i=0;i<pts*2;i++){
+      const r = i%2===0 ? oR : iR;
+      const a = i*Math.PI/pts - Math.PI/2;
+      i===0 ? c.moveTo(cx+Math.cos(a)*r, cy+Math.sin(a)*r) : c.lineTo(cx+Math.cos(a)*r, cy+Math.sin(a)*r);
+    }
+    c.closePath();
+    c.fillStyle=this.color;c.fill();
+  }
+  drawPetal(c, s){
+    c.beginPath();
+    c.moveTo(0,0);
+    c.bezierCurveTo(-s,-s/2,-s/2,-s,0,-s);
+    c.bezierCurveTo(s/2,-s,s,-s/2,0,0);
+    c.fillStyle=this.color;c.fill();
+  }
+}
+
+for(let i=0;i<PARTICLE_COUNT;i++){ const p=new Particle(); p.y=Math.random()*pCanvas.height; particles.push(p); }
+
+function animParticles(){
+  pCtx.clearRect(0,0,pCanvas.width,pCanvas.height);
+  particles.forEach(p=>{p.update();p.draw();});
+  requestAnimationFrame(animParticles);
+}
+animParticles();
+
+// ===========================
+// MUSIC SYSTEM
+// ===========================
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+let masterGain = null;
+let analyser = null;
+let currentOscillators = [];
+let isPlaying = false;
+let currentTrackIndex = 0;
+let shuffleMode = false;
+let volume = 0.7;
+let muted = false;
+let trackStartTime = 0;
+let trackPauseTime = 0;
+let trackDuration = 30;
+let progressInterval = null;
+let vizInterval = null;
+
+const TRACKS = [
+  { name:'青い星の旋律', artist:'Misty Ensemble', bpm:130, scale:'pentatonic', mood:'heroic' },
+  { name:'桜と霧', artist:'Blue Sky Orchestra', bpm:105, scale:'minor', mood:'melancholic' },
+  { name:'同志のワルツ', artist:'Cloud Philharmonic', bpm:140, scale:'major', mood:'uplifting' },
+  { name:'白夜の春', artist:'Anime Symphony', bpm:90, scale:'pentatonic', mood:'gentle' },
+  { name:'霧のレクイエム', artist:'Misty Voices', bpm:120, scale:'minor', mood:'dramatic' },
+  { name:'空色の夜明け', artist:'Azure Wind Ensemble', bpm:115, scale:'major', mood:'bright' },
+  { name:'銀翼の少女', artist:'Mecha Ensemble', bpm:150, scale:'pentatonic', mood:'energetic' },
+  { name:'永久の誓い', artist:'Soft Breeze Duet', bpm:80, scale:'minor', mood:'romantic' },
+];
+
+const NOTE_MAP = {
+  pentatonic: { C:261.63, D:293.66, E:329.63, G:392.00, A:440.00, C2:523.25, D2:587.33, E2:659.25, G2:783.99, A2:880.00 },
+  minor:      { C:261.63, D:293.66, Eb:311.13, F:349.23, G:392.00, Ab:415.30, Bb:466.16, C2:523.25, D2:587.33, Eb2:622.25, F2:698.46, G2:783.99 },
+  major:      { C:261.63, D:293.66, E:329.63, F:349.23, G:392.00, A:440.00, B:493.88, C2:523.25, D2:587.33, E2:659.25, F2:698.46, G2:783.99 },
+};
+
+function generateMelody(track){
+  const scale = NOTE_MAP[track.scale];
+  const keys = Object.keys(scale);
+  const beatMs = 60000 / track.bpm;
+  const totalBeats = 32;
+  const notes = [];
+
+  const moodPatterns = {
+    heroic:    [0,2,4,7,4,2,0,7,5,4,2,0,4,5,7,4],
+    melancholic:[2,4,5,7,5,4,2,0,2,4,5,4,2,0,1,2],
+    uplifting: [0,4,7,5,4,2,0,2,4,7,5,4,0,7,5,4],
+    gentle:    [0,2,4,2,0,2,4,5,4,2,0,2,4,5,7,5],
+    dramatic:  [2,5,7,5,2,5,4,2,0,7,5,2,0,2,5,7],
+    bright:    [0,4,7,5,7,4,0,4,5,7,5,4,0,7,5,0],
+    energetic: [7,5,4,7,5,4,7,5,4,2,0,7,5,4,7,5],
+    romantic:  [0,2,4,5,4,2,0,2,4,5,7,2,4,2,0,1],
+  };
+
+  const pattern = moodPatterns[track.mood] || moodPatterns.uplifting;
+  const durations = [1,1,0.5,0.5,1,1,2, 1,0.5,0.5,1,1,1,0.5,0.5,2];
+
+  let time = 0;
+  for(let i=0; i<Math.min(pattern.length, durations.length); i++){
+    const keyIdx = Math.min(pattern[i], keys.length - 1);
+    const freq = scale[keys[keyIdx]];
+    const dur = durations[i] * beatMs / 1000;
+    notes.push({ freq, start: time, duration: dur * 0.85, key: keys[keyIdx] });
+    time += dur;
+  }
+
+  return { notes, totalDuration: time };
+}
+
+function playTrack(index){
+  if(!audioCtx){ audioCtx = new AudioCtx(); masterGain = audioCtx.createGain(); analyser = audioCtx.createAnalyser(); masterGain.connect(analyser); analyser.connect(audioCtx.destination); }
+  stopTrack();
+  currentTrackIndex = index;
+  const track = TRACKS[index];
+  const melody = generateMelody(track);
+
+  trackDuration = melody.totalDuration;
+  trackStartTime = audioCtx.currentTime;
+  trackPauseTime = 0;
+
+  melody.notes.forEach(({freq, start, duration})=>{
+    if(duration <= 0.02) return;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = freq > 400 ? 'triangle' : 'sine';
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0, audioCtx.currentTime + start);
+    gain.gain.linearRampToValueAtTime(volume * 0.3, audioCtx.currentTime + start + 0.02);
+    gain.gain.setValueAtTime(volume * 0.3, audioCtx.currentTime + start + duration - 0.05);
+    gain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + start + duration);
+    osc.connect(gain);
+    gain.connect(masterGain);
+    osc.start(audioCtx.currentTime + start);
+    osc.stop(audioCtx.currentTime + start + duration + 0.02);
+    currentOscillators.push({osc, gain});
+  });
+
+  // Bass line
+  const bassNotes = melody.notes.filter((_,i) => i%4===0);
+  bassNotes.forEach(({freq, start, duration})=>{
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = freq / 2;
+    gain.gain.setValueAtTime(0, audioCtx.currentTime + start);
+    gain.gain.linearRampToValueAtTime(volume * 0.15, audioCtx.currentTime + start + 0.02);
+    gain.gain.setValueAtTime(volume * 0.15, audioCtx.currentTime + start + duration * 0.8);
+    gain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + start + duration);
+    osc.connect(gain);
+    gain.connect(masterGain);
+    osc.start(audioCtx.currentTime + start);
+    osc.stop(audioCtx.currentTime + start + duration + 0.02);
+    currentOscillators.push({osc, gain});
+  });
+
+  masterGain.gain.value = muted ? 0 : volume;
+  isPlaying = true;
+  updatePlayerUI();
+  updateMiniPlayer();
+  startProgressInterval();
+  startVisualizer();
+}
+
+function stopTrack(){
+  currentOscillators.forEach(({osc,gain})=>{ try{osc.stop()}catch(e){} });
+  currentOscillators = [];
+  isPlaying = false;
+  clearInterval(progressInterval);
+  clearInterval(vizInterval);
+}
+
+function togglePlay(){
+  if(!audioCtx){ playTrack(currentTrackIndex); return; }
+  if(isPlaying){
+    trackPauseTime = audioCtx.currentTime - trackStartTime;
+    stopTrack();
+    audioCtx.suspend();
+  } else {
+    audioCtx.resume();
+    playTrackFromPause();
+  }
+  updatePlayerUI();
+}
+
+function playTrackFromPause(){
+  const track = TRACKS[currentTrackIndex];
+  const melody = generateMelody(track);
+  const offset = trackPauseTime;
+  trackDuration = melody.totalDuration;
+  trackStartTime = audioCtx.currentTime - offset;
+  trackPauseTime = 0;
+
+  melody.notes.forEach(({freq, start, duration})=>{
+    if(start + duration <= offset) return;
+    if(duration <= 0.02) return;
+    const adjStart = Math.max(0, start - offset);
+    const adjDur = Math.min(duration, start + duration - offset - Math.max(0, offset - start));
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = freq > 400 ? 'triangle' : 'sine';
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0, audioCtx.currentTime + adjStart);
+    gain.gain.linearRampToValueAtTime(volume * 0.3, audioCtx.currentTime + adjStart + 0.02);
+    gain.gain.setValueAtTime(volume * 0.3, audioCtx.currentTime + adjStart + adjDur - 0.05);
+    gain.gain.linearRampToValueAtTime(0, audioCtx.currentTime + adjStart + adjDur);
+    osc.connect(gain);
+    gain.connect(masterGain);
+    osc.start(audioCtx.currentTime + adjStart);
+    osc.stop(audioCtx.currentTime + adjStart + adjDur + 0.02);
+    currentOscillators.push({osc, gain});
+  });
+
+  masterGain.gain.value = muted ? 0 : volume;
+  isPlaying = true;
+  startProgressInterval();
+  startVisualizer();
+}
+
+function nextTrack(){
+  if(shuffleMode){ currentTrackIndex = Math.floor(Math.random()*TRACKS.length); }
+  else { currentTrackIndex = (currentTrackIndex + 1) % TRACKS.length; }
+  playTrack(currentTrackIndex);
+}
+
+function prevTrack(){
+  if(shuffleMode){ currentTrackIndex = Math.floor(Math.random()*TRACKS.length); }
+  else { currentTrackIndex = (currentTrackIndex - 1 + TRACKS.length) % TRACKS.length; }
+  playTrack(currentTrackIndex);
+}
+
+function toggleShuffle(){
+  shuffleMode = !shuffleMode;
+  document.getElementById('shuffleBtn').style.color = shuffleMode ? 'var(--accent-deep)' : '';
+}
+
+function setVolume(val){
+  volume = val / 100;
+  muted = false;
+  if(masterGain) masterGain.gain.value = volume;
+  document.getElementById('volSlider').value = val;
+  document.getElementById('miniVolSlider').value = val;
+  document.getElementById('muteBtn').textContent = '🔊';
+}
+
+function toggleMute(){
+  muted = !muted;
+  if(masterGain) masterGain.gain.value = muted ? 0 : volume;
+  document.getElementById('muteBtn').textContent = muted ? '🔇' : '🔊';
+}
+
+function seekTrack(e){
+  const rect = e.target.getBoundingClientRect();
+  const pct = (e.clientX - rect.left) / rect.width;
+  const seekTime = pct * trackDuration;
+  stopTrack();
+  trackPauseTime = seekTime;
+  playTrackFromPause();
+  updatePlayerUI();
+}
+
+function startProgressInterval(){
+  clearInterval(progressInterval);
+  progressInterval = setInterval(()=>{
+    if(!isPlaying || !audioCtx) return;
+    const elapsed = audioCtx.currentTime - trackStartTime;
+    const pct = Math.min(100, (elapsed / trackDuration) * 100);
+    document.getElementById('playerProgressFill').style.width = pct + '%';
+    document.getElementById('miniProgressFill').style.width = pct + '%';
+    if(elapsed >= trackDuration + 0.5) nextTrack();
+  }, 100);
+}
+
+function startVisualizer(){
+  clearInterval(vizInterval);
+  const vizCanvas = document.getElementById('vizCanvas');
+  const vCtx = vizCanvas.getContext('2d');
+  function resizeViz(){
+    const wrap = vizCanvas.parentElement;
+    vizCanvas.width = wrap.clientWidth;
+    vizCanvas.height = wrap.clientHeight;
+  }
+  resizeViz();
+  window.addEventListener('resize', resizeViz);
+  vizInterval = setInterval(()=>{
+    if(!analyser) return;
+    const w = vizCanvas.width;
+    const h = vizCanvas.height;
+    const bufferLength = analyser.frequencyBinCount;
+    const dataArray = new Uint8Array(bufferLength);
+    analyser.getByteFrequencyData(dataArray);
+    vCtx.fillStyle = '#EEF4FA';
+    vCtx.fillRect(0, 0, w, h);
+    const barWidth = w / 64;
+    for(let i=0;i<64;i++){
+      const val = dataArray[Math.floor(i * bufferLength / 64)] / 255;
+      const barH = val * h;
+      const x = i * barWidth;
+      const gradient = vCtx.createLinearGradient(x, h, x, h - barH);
+      gradient.addColorStop(0, '#6CB4EE');
+      gradient.addColorStop(0.5, '#88C4F0');
+      gradient.addColorStop(1, '#E8AEC8');
+      vCtx.fillStyle = gradient;
+      vCtx.fillRect(x + 1, h - barH, barWidth - 2, barH);
+    }
+  }, 60);
+}
+
+function updatePlayerUI(){
+  const track = TRACKS[currentTrackIndex];
+  document.getElementById('trackTitle').textContent = track.name;
+  document.getElementById('trackArtist').textContent = track.artist;
+  document.getElementById('playBtn').textContent = isPlaying ? '⏸' : '▶';
+  document.getElementById('miniPlayBtn').textContent = isPlaying ? '⏸' : '▶';
+  document.getElementById('miniTrackName').textContent = track.name;
+  document.getElementById('miniArtist').textContent = track.artist;
+  const vinyl = document.getElementById('vinylDisc');
+  if(isPlaying) vinyl.classList.add('spinning');
+  else vinyl.classList.remove('spinning');
+  document.querySelectorAll('#playlist li').forEach((li,i)=>{ li.classList.toggle('active', i === currentTrackIndex); });
+}
+
+function updateMiniPlayer(){
+  document.getElementById('miniPlayBtn').textContent = isPlaying ? '⏸' : '▶';
+}
+
+function buildPlaylist(){
+  const pl = document.getElementById('playlist');
+  TRACKS.forEach((t,i)=>{
+    const li = document.createElement('li');
+    li.innerHTML = `<span>${t.name}</span><span style="color:var(--text-soft);font-size:0.75rem;">${t.artist}</span>`;
+    li.onclick = ()=>{ playTrack(i); };
+    pl.appendChild(li);
+  });
+}
+buildPlaylist();
+updatePlayerUI();
+
+// ===========================
+// MANGA SYSTEM
+// ===========================
+let mangaLoaded = false;
+let mangaPages = [];
+let currentMangaPage = 0;
+let currentChapterId = '';
+let mangaTitle = '';
+
+async function initManga(){
+  if(mangaLoaded) return;
+  mangaLoaded = true;
+  await loadRandomManga();
+}
+
+async function loadRandomManga(){
+  const loading = document.getElementById('mangaLoading');
+  const viewer = document.getElementById('mangaViewer');
+  loading.style.display = 'block';
+  viewer.style.display = 'none';
+  try {
+    const offset = Math.floor(Math.random()*5000);
+    const resp = await fetch('https://api.mangadex.org/manga?limit=1&offset='+offset+'&contentRating[]=safe&contentRating[]=suggestive&includes[]=cover_art&hasAvailableChapters=true');
+    const data = await resp.json();
+    if(!data.data || data.data.length===0){ throw new Error('No manga found'); }
+    const manga = data.data[0];
+    const attrs = manga.attributes;
+    mangaTitle = attrs.title?.en || attrs.title?.jp || Object.values(attrs.title||{})[0] || 'Unknown';
+    document.getElementById('mangaTitle').textContent = mangaTitle;
+    const chapResp = await fetch('https://api.mangadex.org/manga/'+manga.id+'/feed?translatedLanguage[]=en&limit=30&order[chapter]=desc');
+    const chapData = await chapResp.json();
+    const chapters = chapData.data || [];
+    if(chapters.length===0){ throw new Error('No chapters'); }
+    const sel = document.getElementById('chapterSelect');
+    sel.innerHTML = '';
+    chapters.forEach((ch)=>{ const opt = document.createElement('option'); opt.value=ch.id; opt.textContent='Ch.'+(ch.attributes.chapter||'?')+(ch.attributes.title?' - '+ch.attributes.title:''); sel.appendChild(opt); });
+    if(chapters.length>0) await loadChapter(chapters[0].id);
+  }catch(e){
+    loading.innerHTML='<p style="color:var(--accent-deep);">加载失败: '+e.message+'<br><br><button onclick="loadRandomManga()" style="padding:8px 20px;background:var(--accent);color:#fff;border:none;cursor:pointer;font-family:inherit;border-radius:8px;">重试</button></p>';
+  }
+}
+
+async function loadChapter(chapterId){
+  currentChapterId=chapterId;currentMangaPage=0;mangaPages=[];
+  const viewer=document.getElementById('mangaViewer');
+  const loading=document.getElementById('mangaLoading');
+  loading.style.display='block';viewer.style.display='none';
+  document.getElementById('mangaPage').style.display='none';
+  document.getElementById('mangaPageLoader').style.display='block';
+  try{
+    const resp=await fetch('https://api.mangadex.org/at-home/server/'+chapterId);
+    const data=await resp.json();
+    if(!data.chapter) throw new Error('No page data');
+    const baseUrl=data.baseUrl;const hash=data.chapter.hash;
+    mangaPages=(data.chapter.data||[]).map(fn=>`${baseUrl}/data/${hash}/${fn}`);
+    document.getElementById('chapterSelect').value=chapterId;
+    document.getElementById('mangaChapter').textContent='Chapter pages: '+mangaPages.length;
+    loading.style.display='none';viewer.style.display='block';
+    if(mangaPages.length>0){showMangaPage(0);}
+    else{document.getElementById('mangaPageLoader').textContent='No pages available';}
+  }catch(e){
+    loading.innerHTML='<p style="color:var(--accent-deep);">加载章节失败: '+e.message+'<br><br><button onclick="loadRandomManga()" style="padding:8px 20px;background:var(--accent);color:#fff;border:none;cursor:pointer;font-family:inherit;border-radius:8px;">重试</button></p>';
+  }
+}
+
+function showMangaPage(idx){
+  if(idx<0||idx>=mangaPages.length) return;
+  currentMangaPage=idx;
+  const img=document.getElementById('mangaPage');
+  img.src=mangaPages[idx];img.style.display='block';
+  document.getElementById('mangaPageLoader').style.display='none';
+  document.getElementById('pageIndicator').textContent=(idx+1)+' / '+mangaPages.length;
+  document.getElementById('prevPageBtn').disabled=(idx<=0);
+  document.getElementById('nextPageBtn').disabled=(idx>=mangaPages.length-1);
+}
+
+function nextPage(){showMangaPage(currentMangaPage+1);}
+function prevPage(){showMangaPage(currentMangaPage-1);}
+
+document.addEventListener('keydown',(e)=>{
+  if(currentTab!=='manga') return;
+  if(e.key==='ArrowLeft'||e.key==='a'){e.preventDefault();prevPage();}
+  if(e.key==='ArrowRight'||e.key==='d'){e.preventDefault();nextPage();}
+});
+
+// ===========================
+// NOVEL SYSTEM
+// ===========================
+let novelLoaded=false;let novelPages=[];let currentNovelPage=0;let novelFontSize=16;
+
+const NOVEL_TEXT=`
+白い霧の中で
+
+第一章 —— 空の転校生
+
+西暦2045年、モスクワ第一実験都市。
+
+「今日からこのクラスに転校してくる同志を紹介する。」
+
+担任のアンドレイ先生がそう言ったとき、教室の空気がふと変わった。窓の外では、いつもと変わらない白い雲が風に流れている。
+
+ドアが開き、一人の少女が入ってきた。銀色の髪が腰まで伸び、瞳は不思議な青色に輝いている。制服の上に羽織った淡いブルーのスカーフが、彼女の白い肌をいっそう際立たせていた。
+
+「アーニャ・ヴォルコフです。よろしくお願いします。」
+
+彼女が軽くお辞儀をした瞬間、教室の隅で誰かが小さく息を呑んだ。
+
+「——なんだ、あの子。まるでアニメから抜け出してきたみたいだ…」
+
+そう呟いたのは席が隣のユーリだった。彼はこの学校でただ一人の「オタク」として密かに生きている。ソビエト連邦ではアニメは「資本主義の堕落した文化」とされているからだ。
+
+だが、ユーリは知っていた。地下では密かにアニメが流通し、同志たちの間で「萌え」という言葉がささやかれていることを。
+
+第二章 —— 秘密の共有
+
+放課後、ユーリは偶然にもアーニャが一人で図書館の奥に消えるのを目撃した。
+
+「こんな時間に図書館…？」
+
+好奇心に駆られて後を追うと、彼女は「立入禁止」と書かれた古い書庫の扉を開けた。
+
+中には、なんと大量のアニメDVDと漫画が！
+
+「…見つかっちゃったね。」
+
+アーニャが振り返り、いたずらっぽく笑った。青色の瞳がランタンの灯りに揺らめく。
+
+「これ、全部あなたが？」
+
+「うん。私の父は党の高官なんだけど、極秘任務で日本に行ったときに集めたんだって。それで私に託されたの。」
+
+彼女は一冊の漫画を手に取り、ユーリに差し出した。
+
+「同志、アニメは好き？」
+
+その瞬間、ユーリの運命は決まった。
+
+第三章 —— 白き革命
+
+それからの日々は、まるで夢のようだった。
+
+ユーリとアーニャは放課後になると必ずあの秘密の書庫で会った。「鋼の錬金術師」「進撃の巨人」「エヴァンゲリオン」——
+
+「ねえユーリ、もし私たちの国でも自由にアニメが見られるようになったら…」
+
+「革命か？」
+
+二人は顔を見合わせて笑った。でも、その笑顔の奥には、本気の決意が宿っていた。
+
+数か月後、二人は小さな同人サークル「白い霧のオタク」を結成した。学校の仲間も次々と参加し、ソビエト初のアニメファンクラブは静かに、しかし確実に成長していた。
+
+第四章 —— ソビエト二次元の夜明け
+
+そして迎えた2080年の文化祭。
+
+「今日、私たちは新しい芸術の形を提案します。」
+
+全校生徒の前で、アーニャが高らかに宣言した。彼女の後ろには、仲間たちが描いた巨大な横断幕。そこには——
+
+《萌えは力だ。アニメは我々の武器である。》
+
+スクリーンに映し出されたのは、彼らが半年がかりで制作した自主制作アニメ「白い霧の夜明け」だった。
+
+拍手と歓声、そして涙。
+
+その日、モスクワ第一実験都市に、新しい風が吹き始めたのだった。
+
+——終わり——
+`;
+
+function initNovel(){if(novelLoaded)return;novelLoaded=true;paginateNovel();renderNovelPage();}
+
+function paginateNovel(){
+  novelPages=[];
+  const paragraphs=NOVEL_TEXT.split('\n').filter(l=>l.trim());
+  const charsPerPage=Math.floor(800*(16/novelFontSize));
+  let currentPage=[];
+  for(const line of paragraphs){
+    if(line.trim().startsWith('第')&&currentPage.length>2){novelPages.push([...currentPage]);currentPage=[];}
+    currentPage.push(line);
+  }
+  if(currentPage.length>0) novelPages.push(currentPage);
+  if(novelPages.length===0) novelPages=[['No content']];
+  currentNovelPage=0;
+}
+
+function renderNovelPage(){
+  const container=document.getElementById('novelContent');
+  const page=novelPages[currentNovelPage]||['...'];
+  container.innerHTML=page.map((line,i)=>{
+    if(line.trim().startsWith('第')&&line.includes('——')){return'<h2>'+line.trim()+'</h2>';}
+    return'<p>'+line.trim()+'</p>';
+  }).join('');
+  container.style.setProperty('--novel-size',novelFontSize+'px');
+  document.getElementById('novelPageNum').textContent=(currentNovelPage+1)+' / '+novelPages.length;
+  document.getElementById('novelPrevBtn').disabled=(currentNovelPage<=0);
+  document.getElementById('novelNextBtn').disabled=(currentNovelPage>=novelPages.length-1);
+  document.getElementById('fontSizeLabel').textContent=novelFontSize+'px';
+}
+
+function novelNextPage(){if(currentNovelPage<novelPages.length-1){currentNovelPage++;renderNovelPage();}}
+function novelPrevPage(){if(currentNovelPage>0){currentNovelPage--;renderNovelPage();}}
+
+function changeFontSize(delta){novelFontSize=Math.max(12,Math.min(24,novelFontSize+delta*2));paginateNovel();renderNovelPage();}
+
+document.addEventListener('keydown',(e)=>{
+  if(currentTab!=='novel') return;
+  if(e.key==='ArrowLeft'||e.key==='a'){e.preventDefault();novelPrevPage();}
+  if(e.key==='ArrowRight'||e.key==='d'){e.preventDefault();novelNextPage();}
+});
+
+// ===========================
+// GALLERY SYSTEM
+// ===========================
+let galleryLoaded=false;
+
+function initGallery(){
+  if(galleryLoaded) return;
+  galleryLoaded=true;
+  const grid=document.getElementById('galleryGrid');
+  const COUNT=12;
+  for(let i=0;i<COUNT;i++){const skel=document.createElement('div');skel.className='gallery-skeleton';skel.id='gskel-'+i;grid.appendChild(skel);}
+  async function fetchImgs(){
+    const promises=[];
+    for(let i=0;i<COUNT;i++){promises.push(fetch('https://api.waifu.pics/sfw/waifu').then(r=>r.json()).then(d=>({i,url:d.url})).catch(()=>({i,url:null})));}
+    const results=await Promise.all(promises);
+    results.forEach(({i,url})=>{
+      const skel=document.getElementById('gskel-'+i);
+      if(!skel) return;
+      if(url){
+        const item=document.createElement('div');
+        item.className='gallery-item';
+        item.innerHTML=`<img src="${url}" alt="waifu" loading="lazy" onerror="this.parentElement.remove()"><div class="gallery-overlay"><span>Waifu #${i+1}</span></div>`;
+        item.onclick=()=>{openModal(url);};
+        skel.replaceWith(item);
+      }else{skel.style.display='none';}
+    });
+  }
+  fetchImgs();
+}
+
+// ===========================
+// MODAL
+// ===========================
+function openModal(url){document.getElementById('modalImage').src=url;document.getElementById('imageModal').classList.add('active');}
+function closeModal(){document.getElementById('imageModal').classList.remove('active');}
+document.addEventListener('keydown',(e)=>{if(e.key==='Escape') closeModal();});
+</script>
+</body>
+</html>
